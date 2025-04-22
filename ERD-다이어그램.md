@@ -1,0 +1,2 @@
+![im![](https://www.mermaidchart.com/app/projects/111312ce-0e40-49f4-8e1f-6a2ef615a9d6/diagrams/23e1b6d4-5a3b-49ee-ac9c-22157e2c773f/version/v0.1/edit)age](https://github.com/user-attachments/assets/cee653fe-d61e-4750-9540-0717ffc2b0e5)![](https://www.mermaidchart.com/app/projects/111312ce-0e40-49f4-8e1f-6a2ef615a9d6/diagrams/23e1b6d4-5a3b-49ee-ac9c-22157e2c773f/version/v0.1/edit)
+[ERD 링크](https://www.mermaidchart.com/app/projects/111312ce-0e40-49f4-8e1f-6a2ef615a9d6/diagrams/4e8b1692-2c5b-4ade-a6a8-f75a5eab7a7d/version/v0.1/edit)
