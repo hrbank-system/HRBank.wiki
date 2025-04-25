@@ -58,41 +58,38 @@
   → `departments.name`, `employees.emp_number` 중복 불가
 
 
-### 🔹 데이터 흐름 예시 시나리오
+### 🔹 도메인 클래스 다이어그램 설명
 
-1. 부서를 `departments` 테이블에 등록  
-2. 직원을 `employees` 테이블에 등록하면서 부서 연결  
-3. `binary_contents`에 이미지 저장 후, 해당 ID를 직원의 `profile_image_id`로 참조  
-4. 직원 정보가 변경될 경우 `change_logs`에 기록  
-5. 백업 수행 시, `backups` 테이블에 작업 내용 기록 → `binary_contents`에 백업 파일 저장
+본 다이어그램은 직원 관리, 부서 관리, 파일 백업 및 변경 이력 추적 시스템의 **핵심 도메인 모델 클래스 구조**를 시각화합니다. 각 클래스는 시스템의 주요 개념과 그들 간의 관계를 나타냅니다.
 
-### 🔹 도메인 클래스 다이어그램
+*   **`Department`**: 부서 정보를 관리합니다 (`name`, `description`, `foundationDate`).
+*   **`Employee`**: 직원 개별 정보(이름, 이메일, 사번, 입사일 등) 및 상태(`EmployeeStatus`)를 관리합니다. 각 직원은 하나의 `Department`에 소속되며(`departmentId` 참조), 선택적으로 하나의 `BinaryContent`를 프로필 이미지(`profileImageId` 참조)로 가질 수 있습니다 (1:0..1 관계).
+*   **`BinaryContent`**: 파일 데이터(파일명 `fileName`, 크기 `size`, 타입 `contentType`, 생성일시 `createdAt` - *Added based on ERD*)를 나타냅니다. 주로 직원 프로필 이미지나 백업 파일 메타데이터 저장에 사용됩니다.
+*   **`Backup`**: 시스템 데이터 백업 작업 이력(`worker`, `status`, `startedAt`, `endedAt`, `createdAt`)을 관리합니다. 각 백업은 여러 개의 관련 `BinaryContent` 파일(`backupFiles` 컬렉션 참조)을 가질 수 있으며 (N:M 관계, 단방향 탐색), `BackupStatus`로 현재 상태를 나타냅니다.
+*   **`ChangeLog`**: 직원 정보 변경 이력(`type`, `employeeId`, `beforeValue`, `afterValue`, `memo`, `ipAddress`, `createdAt`)을 기록합니다. 각 로그는 특정 `Employee`(`employeeId` 참조)와 연결되며(1:N 관계), `ChangeLogType`으로 변경 유형을 분류합니다.
 
-본 다이어그램은 직원 관리, 부서 관리, 파일 백업 및 변경 이력 추적 시스템을 위한 **도메인 모델 클래스 구조**를 보여줍니다.
+---
 
-- **Department**: 부서 정보 관리 (이름, 설명, 설립일)
-- **Employee**: 직원 개별 정보 및 상태 관리. 부서, 프로필 이미지와 연결
-- **BinaryContent**: 프로필 이미지 및 백업 파일 저장소 역할 (파일 이름, 크기 등)
-- **Backup**: 백업 이력 관리, 백업 상태와 파일 연결
-- **ChangeLog**: 직원 정보 변경 내역 기록. 변경 전후 값 및 IP 등 포함
+*이미지*
+![image](https://github.com/user-attachments/assets/fb9fd343-9ec8-43c0-a8dd-eb9b2700f2b8)
 
-## 클래스 다이어그램
-![image](https://github.com/user-attachments/assets/89bcd752-d401-4c02-9096-b939c2fca20b)
+---
 
+### 🔹 Enum (열거형) 구조 요약
 
-### 🔹 Enum 구조 요약
+클래스 다이어그램에서 `<<Enumeration>>` 스테레오타입으로 표시된 클래스들은 미리 정의된 상수 값들의 집합을 나타냅니다.
 
-- `EmployeeStatus`: 직원 상태 (`ACTIVE`, `INACTIVE`, `RESIGNED`)
-- `ChangeLogType`: 로그 구분 (`CREATE_EMPLOYEE`, `UPDATE_EMPLOYEE`, `DELETE_EMPLOYEE`)
-- `BackupStatus`: 백업 상태 (`STARTED`, `COMPLETED`, `FAILED`)
+*   **`EmployeeStatus`**: 직원의 재직 상태 (`ACTIVE`, `INACTIVE`, `RESIGNED`)
+*   **`ChangeLogType`**: 직원 정보 변경 유형 (`CREATE_EMPLOYEE`, `UPDATE_EMPLOYEE`, `DELETE_EMPLOYEE`)
+*   **`BackupStatus`**: 백업 작업의 진행 상태 (`STARTED`, `COMPLETED`, `FAILED`)
 
-### 🔹 관계 정리
+### 🔹 주요 관계 요약
 
-- `Employee`는 `Department`에 소속됨  
-- `Employee`는 `BinaryContent`를 프로필 이미지로 참조  
-- `ChangeLog`는 직원 변경 이력을 기록하며, `ChangeLogType`을 사용  
-- `Backup`은 `BinaryContent` 파일을 참조하며, `BackupStatus`를 가짐  
-
+*   **`Department` - `Employee`**: **1:N 관계**. 하나의 부서에는 여러 명의 직원이 소속될 수 있습니다. (`Employee`가 `departmentId`를 가짐)
+*   **`Employee` - `BinaryContent` (Profile Image)**: **1:0..1 관계**. 직원은 프로필 이미지를 가지거나 가지지 않을 수 있습니다. (`Employee`가 `profileImageId`를 가짐)
+*   **`Employee` - `ChangeLog`**: **1:N 관계**. 한 명의 직원에 대해 여러 변경 이력 로그가 생성될 수 있습니다. (`ChangeLog`가 `employeeId`를 가짐)
+*   **`Backup` - `BinaryContent` (Backup Files)**: **N:M 관계** (다이어그램상 `Backup` → `BinaryContent` 단방향 탐색). 하나의 백업은 여러 개의 파일을 포함할 수 있고, (이론적으로) 하나의 파일은 여러 백업에 포함될 수 있습니다. 이는 `Backup` 클래스의 `backupFiles` 컬렉션(`List<BinaryContent>`)을 통해 표현됩니다.
+*   **Enum 사용**: `Employee`, `ChangeLog`, `Backup` 클래스는 각각 `EmployeeStatus`, `ChangeLogType`, `BackupStatus` Enum을 사용하여 객체의 상태나 타입을 명확하게 나타냅니다 (`uses` 관계).
 
 ### 🔹 공통 상속 구조 (BaseEntity 구조)
 
