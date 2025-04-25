@@ -10,9 +10,9 @@
 > 각 엔티티 간의 관계와 데이터 흐름을 통해 사용자, 부서, 변경 이력, 파일, 백업 정보까지 통합적으로 관리할 수 있도록 구성되었습니다.
 
 ---
-# HRBank - Core Domain ERD 요약
+# ERD 요약
 
-| 테이블 | 주요 컬럼 (抜粋) | 목적 |
+| 테이블 | 주요 컬럼       | 목적 |
 |--------|-----------------|------|
 | **departments** | `id`(PK), `name`(UK), `description`, `foundation_date` | 부서 기본 정보 |
 | **employees** | `id`(PK), `name`, `email`(UK), `emp_number`(UK), `dept_id`(FK), `position`, `status`, `profile_image_id`(FK) | 직원 기본 정보 및 소속·프로필 이미지 |
@@ -23,7 +23,7 @@
 
 ---
 
-## 관계(관계형 표기)
+## 관계
 
 | From → To | 카디널리티 | 설명 |
 |-----------|-----------|------|
