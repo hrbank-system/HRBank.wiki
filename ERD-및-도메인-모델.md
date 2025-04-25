@@ -10,37 +10,35 @@
 > 각 엔티티 간의 관계와 데이터 흐름을 통해 사용자, 부서, 변경 이력, 파일, 백업 정보까지 통합적으로 관리할 수 있도록 구성되었습니다.
 
 ---
+# HRBank - Core Domain ERD 요약
 
-### 🔹 주요 엔티티 설명
+| 테이블 | 주요 컬럼 (抜粋) | 목적 |
+|--------|-----------------|------|
+| **departments** | `id`(PK), `name`(UK), `description`, `foundation_date` | 부서 기본 정보 |
+| **employees** | `id`(PK), `name`, `email`(UK), `emp_number`(UK), `dept_id`(FK), `position`, `status`, `profile_image_id`(FK) | 직원 기본 정보 및 소속·프로필 이미지 |
+| **change_logs** | `id`(PK), `type`, `emp_id`(FK), `before_value`, `after_value`, `memo`, `ip_address`, `created_at` | 직원 데이터 변경 이력 |
+| **binary_contents** | `id`(PK), `file_name`, `size`, `content_type`, `created_at` | 실제 파일(이미지·백업 등) 메타 |
+| **backups** | `id`(PK), `worker`, `status`, `started_at`, `ended_at`, `file_id`(FK, nullable) | 백업 작업 실행 이력 |
+| **backup_files** | `backup_id`(PK,FK), `binary_content_id`(PK,FK), `created_at` | 백업 ↔ 파일 매핑(Junction) |
 
-| 테이블명 | 설명 |
-|----------|------|
-| `departments` | 부서 정보를 관리 (이름, 설립일 등) |
-| `employees` | 직원 정보 저장, 부서 및 프로필 이미지 참조 |
-| `change_logs` | 직원 정보 변경 이력 기록 (이전값/변경값 등) |
-| `binary_contents` | 파일 데이터 저장 (이미지, 백업 등) |
-| `backups` | 백업 수행 이력 저장 (백업 시간, 파일 등) |
+---
 
-## ERD 다이어그램
-![image](https://github.com/user-attachments/assets/95c42ec8-65bd-4b1f-a353-d308fabfa59c)
+## 관계(관계형 표기)
 
+| From → To | 카디널리티 | 설명 |
+|-----------|-----------|------|
+| **departments** → **employees** | 1 : N | 한 부서에 여러 직원 소속 |
+| **employees** → **binary_contents** | 1 : 0‥1 | 직원은 선택적으로 프로필 이미지 보유 |
+| **employees** → **change_logs** | 1 : N | 한 직원에 대한 다수의 변경 로그 |
+| **backups** → **backup_files** | 1 : N | 한 백업 작업이 여러 매핑 레코드 보유 |
+| **binary_contents** → **backup_files** | 1 : N | 하나의 파일이 여러 백업에 포함될 수 있음 |
+| **backups** ↔ **binary_contents** | N : M *(via `backup_files`)* | 다대다 관계를 조인 테이블로 분리 |
 
-### 🔹 엔티티 간 관계 설명
-
-- `departments` 1:N `employees`  
-  → 한 부서에 여러 직원이 소속
-
-- `employees` 1:0..1 `binary_contents`  
-  → 한 명의 직원은 선택적으로 프로필 이미지를 가질 수 있음
-
-- `employees` 1:N `change_logs`  
-  → 한 명의 직원이 여러 번 정보 변경 가능
-
-- `backups` N:N `binary_contents`  
-  → 여러 개의 백업 파일이 여러 개의 이미지 파일을 참조
+> `backups.file_id` 는 백업을 직접 가리키는 *선택* FK이며,  
+> 실제 백업에 포함된 개별 파일들은 `backup_files` 조인 테이블 통해 관리.
 
 ### 연관관계 매핑 표
-![image](https://github.com/user-attachments/assets/aed6aa7f-0550-44bc-ac47-c83e6d706e75)
+![image](https://github.com/user-attachments/assets/ba64d898-f95d-4404-843f-955dc1bb82da)
 
 
 ### 🔹 주요 제약 조건 요약
