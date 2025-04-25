@@ -36,8 +36,8 @@
 - `employees` 1:N `change_logs`  
   → 한 명의 직원이 여러 번 정보 변경 가능
 
-- `backups` 1:N `binary_contents`  
-  → 하나의 백업은 하나의 파일을 참조
+- `backups` N:N `binary_contents`  
+  → 여러 개의 백업 파일이 여러 개의 이미지 파일을 참조
 
 ### 연관관계 매핑 표
 ![image](https://github.com/user-attachments/assets/aed6aa7f-0550-44bc-ac47-c83e6d706e75)
