@@ -104,7 +104,8 @@
 | `BaseEntity` | ID와 생성시간을 모든 테이블에 공통 적용 |
 | `BaseUpdatableEntity` | 수정시간이 필요한 테이블(`Employee`, `ChangeLog`, `Backup`, `Department`)에 적용 |
 | `BinaryContent` | 수정 시간 필요 없음 → `BaseEntity`만 상속 |
-![image](https://github.com/user-attachments/assets/f0b7e132-bad3-4f73-9f69-5e130323e03d)
+![image](https://github.com/user-attachments/assets/034005ea-4c28-454e-bff7-7dd224f00e56)
+
 
 
 
