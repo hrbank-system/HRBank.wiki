@@ -16,10 +16,10 @@
 |--------|-----------------|------|
 | **departments** | `id`(PK), `name`(UK), `description`, `foundation_date` | 부서 기본 정보 |
 | **employees** | `id`(PK), `name`, `email`(UK), `emp_number`(UK), `dept_id`(FK), `position`, `status`, `profile_image_id`(FK) | 직원 기본 정보 및 소속·프로필 이미지 |
-| **change_logs** | `id`(PK), `type`, `emp_id`(FK), `before_value`, `after_value`, `memo`, `ip_address`, `created_at` | 직원 데이터 변경 이력 |
-| **binary_contents** | `id`(PK), `file_name`, `size`, `content_type`, `created_at` | 실제 파일(이미지·백업 등) 메타 |
-| **backups** | `id`(PK), `worker`, `status`, `started_at`, `ended_at`, `file_id`(FK, nullable) | 백업 작업 실행 이력 |
-| **backup_files** | `backup_id`(PK,FK), `binary_content_id`(PK,FK), `created_at` | 백업 ↔ 파일 매핑(Junction) |
+| **change_logs** | `id`(PK), `type`, `emp_id`(FK), `before_value`, `after_value`, `memo`, `ip_address`, | 직원 데이터 변경 이력 |
+| **binary_contents** | `id`(PK), `file_name`, `size`, `content_type`,  | 실제 이미지 메타 |
+| **backups** | `id`(PK), `worker`, `status`, `started_at`, `ended_at`, | 백업 작업 실행 이력 |
+| **backup_files** | `backup_id`(PK,FK), `binary_content_id`(PK,FK), `created_at` | 백업 ↔ 파일 매핑 |
 
 ---
 
