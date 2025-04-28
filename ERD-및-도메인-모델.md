@@ -69,7 +69,7 @@
 ---
 
 *이미지*
-![image](https://github.com/user-attachments/assets/fb9fd343-9ec8-43c0-a8dd-eb9b2700f2b8)
+![image](https://github.com/user-attachments/assets/7085787a-3e09-47af-8230-c621de8ea820)
 
 ---
 
@@ -86,8 +86,8 @@
 *   **`Department` - `Employee`**: **1:N 관계**. 하나의 부서에는 여러 명의 직원이 소속될 수 있습니다. (`Employee`가 `departmentId`를 가짐)
 *   **`Employee` - `BinaryContent` (Profile Image)**: **1:0..1 관계**. 직원은 프로필 이미지를 가지거나 가지지 않을 수 있습니다. (`Employee`가 `profileImageId`를 가짐)
 *   **`Employee` - `ChangeLog`**: **1:N 관계**. 한 명의 직원에 대해 여러 변경 이력 로그가 생성될 수 있습니다. (`ChangeLog`가 `employeeId`를 가짐)
-*   **`Backup` - `BinaryContent` (Backup Files)**: **N:M 관계** (다이어그램상 `Backup` → `BinaryContent` 단방향 탐색). 하나의 백업은 여러 개의 파일을 포함할 수 있고, (이론적으로) 하나의 파일은 여러 백업에 포함될 수 있습니다. 이는 `Backup` 클래스의 `backupFiles` 컬렉션(`List<BinaryContent>`)을 통해 표현됩니다.
-*   **Enum 사용**: `Employee`, `ChangeLog`, `Backup` 클래스는 각각 `EmployeeStatus`, `ChangeLogType`, `BackupStatus` Enum을 사용하여 객체의 상태나 타입을 명확하게 나타냅니다 (`uses` 관계).
+*   **`Backup` - `BinaryContent` (Backup Files)**: **N:M 관계**  하나의 백업은 여러 개의 파일을 포함할 수 있고, 하나의 파일은 여러 백업에 포함될 수 있습니다. 이는 `Backup` 클래스의 `backupFiles` 컬렉션(`List<BinaryContent>`)을 통해 표현됩니다.
+*   **Enum 사용**: `Employee`, `ChangeLog`, `Backup` 클래스는 각각 `EmployeeStatus`, `ChangeLogType`, `BackupStatus` Enum을 사용하여 객체의 상태나 타입을 명확하게 나타냅니다
 
 ### 🔹 공통 상속 구조 (BaseEntity 구조)
 
