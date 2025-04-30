@@ -1,8 +1,8 @@
 ## ✅ ERD 설명 문서
 
 ### [데이터 사전 설계 링크](https://awesome-print-d4d.notion.site/1dcce1d52036809ebf1de2627e43e2d2)
-### [ERD 다이어그램 및 연관관계 링크](https://www.notion.so/ERD-1dcce1d5203680d08fcec2808b18a266)
-### [클래스 다이어그램 링크](https://www.notion.so/1ddce1d52036808d85d5c6456285e50d)
+### [ERD 다이어그램 및 연관관계 링크](https://awesome-print-d4d.notion.site/ERD-1dcce1d5203680d08fcec2808b18a266)
+### [클래스 다이어그램 링크](https://awesome-print-d4d.notion.site/1ddce1d52036808d85d5c6456285e50d)
 ---
 
 ### 🔹 ERD 개요
